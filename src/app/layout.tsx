@@ -12,15 +12,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Harshithkumar T | AI Engineer";
+const description =
+  "AI Engineer building LLM agents and retrieval systems with measured results. Software Engineer Intern at BOOMO. Projects: AgentFlow and an Advanced RAG Pipeline with Hybrid Search.";
+
 export const metadata: Metadata = {
-  title: "Harshithkumar T | Full Stack Developer & Software Engineer",
-  description: "Portfolio of Harshithkumar T, a BCA graduate and aspiring Full Stack Developer & Software Engineer building full-stack applications, AI-powered systems, and modern web solutions.",
-  openGraph: {
-    title: "Harshithkumar T | Full Stack Developer & Software Engineer",
-    description: "Portfolio of Harshithkumar T, a BCA graduate and aspiring Full Stack Developer & Software Engineer building full-stack applications, AI-powered systems, and modern web solutions.",
-    type: "website",
-    url: "https://harshithkumar.dev", // Placeholder
-  },
+  title,
+  description,
+  authors: [{ name: "Harshithkumar T" }],
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
 export default function RootLayout({
@@ -29,13 +30,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
-    >
-      <body className="min-h-screen bg-black antialiased text-white">
-        {children}
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
 }
