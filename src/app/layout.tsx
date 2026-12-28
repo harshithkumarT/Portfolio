@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Harshithkumar T | AI Engineer";
+const title = "Harshithkumar T | AI & Python Full-Stack Engineer";
 const description =
-  "AI Engineer in Bengaluru building LLM agents and RAG pipelines with measured results. Software Engineer Intern at BOOMO. Projects: AgentFlow, Advanced RAG Pipeline, AI Interview Simulator and AI Code Review System.";
+  "AI and Python full-stack engineer in Bengaluru building LLM agents, RAG pipelines and AI applications with measured results. Open to AI, generative AI, agentic AI, Python full-stack and forward deployed engineer roles. Software Engineer Intern at BOOMO. Projects: AgentFlow, Advanced RAG Pipeline, AI Interview Simulator and AI Code Review System.";
 
 export const metadata: Metadata = {
   title,
@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name }],
   keywords: [
     "AI Engineer",
+    "Generative AI Engineer",
+    "Agentic AI Engineer",
+    "AI Application Engineer",
+    "Python Full-Stack Developer",
+    "Forward Deployed Engineer",
     "Generative AI",
     "LLM",
     "RAG",
@@ -43,6 +48,7 @@ const jsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role,
+  image: profile.photo,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
   worksFor: { "@type": "Organization", name: "BOOMO" },

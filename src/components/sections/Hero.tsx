@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, FileText, LoaderCircle, Mail, MapPin } from 'lucide-react';
 import { Github, Linkedin } from '@/components/ui/Icons';
@@ -137,13 +138,25 @@ export const Hero = () => {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              Open to AI engineering roles
+              Open to work
             </span>
             <span className="inline-flex items-center gap-1.5 text-muted">
               <MapPin size={13} aria-hidden="true" />
               {profile.location}
             </span>
           </motion.p>
+
+          <motion.div variants={item} className="mt-6 lg:hidden">
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={404}
+              height={556}
+              sizes="96px"
+              priority
+              className="h-24 w-24 rounded-full border border-line object-cover object-top"
+            />
+          </motion.div>
 
           <motion.h1
             variants={item}
@@ -154,6 +167,20 @@ export const Hero = () => {
           <motion.p variants={item} className="mt-3 font-mono text-sm text-soft sm:text-base">
             {profile.role} · Software Engineer Intern at BOOMO
           </motion.p>
+          <motion.ul
+            variants={item}
+            aria-label="Roles I am open to"
+            className="mt-4 flex max-w-2xl flex-wrap gap-2"
+          >
+            {profile.openTo.map((role) => (
+              <li
+                key={role}
+                className="rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-xs text-soft"
+              >
+                {role}
+              </li>
+            ))}
+          </motion.ul>
 
           <motion.p
             variants={item}
@@ -218,12 +245,25 @@ export const Hero = () => {
         </motion.div>
 
         <motion.div
-          className="hidden lg:block"
+          className="relative hidden h-[34rem] lg:block"
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease }}
         >
-          <PipelineCard />
+          <div className="absolute right-0 top-0 w-64 overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/40">
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={404}
+              height={556}
+              sizes="256px"
+              priority
+              className="h-auto w-full"
+            />
+          </div>
+          <div className="absolute bottom-0 left-0 w-72">
+            <PipelineCard />
+          </div>
         </motion.div>
       </div>
 

@@ -3,7 +3,17 @@
 
 export const profile = {
   name: 'Harshithkumar T',
-  role: 'AI Engineer',
+  role: 'AI & Python Full-Stack Engineer',
+  // Roles I am open to. Shown in the hero and the contact section.
+  openTo: [
+    'AI Engineer',
+    'Generative AI Engineer',
+    'Agentic AI Engineer',
+    'AI Application Engineer',
+    'Python Full-Stack Developer',
+    'Forward Deployed Engineer (FDE)',
+  ],
+  photo: '/harshithkumar-t.jpg',
   location: 'Bengaluru, India',
   // The hero types these out one after another: "I build <focus> ..."
   focus: ['LLM agents', 'RAG pipelines', 'multi-agent workflows', 'full-stack AI products'],

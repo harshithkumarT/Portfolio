@@ -51,7 +51,7 @@ export const Contact = () => {
       id="contact"
       index="05"
       label="Contact"
-      title="Open to AI engineering roles. Email is the fastest way to reach me."
+      title="Open to AI, generative AI, agentic AI, Python full-stack and forward deployed engineering roles. Email is the fastest way to reach me."
     >
       <Reveal>
         <div className="flex flex-wrap items-center gap-3">
