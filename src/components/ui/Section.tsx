@@ -1,47 +1,36 @@
 import React from 'react';
+import { Reveal } from '@/components/ui/Motion';
 
-/** Page section with a small label on the left and content on the right. */
+/** Page section with a numbered label, a heading and animated content. */
 export const Section = ({
   id,
+  index,
   label,
+  title,
   children,
 }: {
   id: string;
+  index: string;
   label: string;
+  title: string;
   children: React.ReactNode;
 }) => (
-  <section
-    id={id}
-    aria-labelledby={`${id}-label`}
-    className="grid gap-6 border-t border-line py-14 md:grid-cols-[10rem_1fr] md:gap-10 md:py-20"
-  >
-    <h2
-      id={`${id}-label`}
-      className="font-mono text-xs uppercase tracking-[0.18em] text-muted md:pt-1.5"
-    >
-      {label}
-    </h2>
-    <div className="min-w-0">{children}</div>
+  <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-16 md:py-24">
+    <Reveal>
+      <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">
+        <span aria-hidden="true">{index}</span>
+        <span aria-hidden="true" className="h-px w-8 bg-accent/50" />
+        {label}
+      </p>
+      <h2
+        id={`${id}-title`}
+        className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+      >
+        {title}
+      </h2>
+    </Reveal>
+    <div className="mt-10 min-w-0 md:mt-12">{children}</div>
   </section>
-);
-
-export const ExternalLink = ({
-  href,
-  children,
-  className = '',
-}: {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
-}) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`inline-flex items-center gap-1 underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent ${className}`}
-  >
-    {children}
-  </a>
 );
 
 export const Chips = ({ items }: { items: string[] }) => (
@@ -49,7 +38,7 @@ export const Chips = ({ items }: { items: string[] }) => (
     {items.map((item) => (
       <li
         key={item}
-        className="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-soft"
+        className="rounded-md border border-line bg-bg/60 px-2.5 py-1 font-mono text-xs text-soft transition-colors hover:border-accent/60 hover:text-accent"
       >
         {item}
       </li>
